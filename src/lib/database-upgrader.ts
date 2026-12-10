@@ -37,7 +37,7 @@ const DB_VERSIONS = [
         // 插入默认配置
         const configs = [
           { key: 'timezone', value: 'Asia/Shanghai' },
-          { key: 'data_retention_days', value: '90' },
+          { key: 'data_retention_days', value: '30' },
           { key: 'proxy_enabled', value: 'false' },
           { key: 'proxy_server', value: '' },
           { key: 'proxy_port', value: '' },
@@ -428,6 +428,22 @@ const DB_VERSIONS = [
           ALTER TABLE "User" ADD COLUMN "preferredLanguage" TEXT;
         `);
       }
+    }
+  },
+  {
+    version: 13,
+    name: '启用 WAL 存储模式',
+    requiredTables: ['MonitorStatus'],
+    check: async () => {
+      // WAL 是数据库文件的持久属性，检查当前 journal_mode 是否已是 wal
+      const result = await prisma.$queryRawUnsafe(`PRAGMA journal_mode;`);
+      const mode = Array.isArray(result) ? (result as any)[0]?.journal_mode : undefined;
+      return mode === 'wal';
+    },
+    upgrade: async () => {
+      // WAL 模式：读写并行，避免高频监控写入时锁库导致查询超时（误报）
+      // 幂等：已是 WAL 的库再次执行为空操作
+      await prisma.$queryRawUnsafe(`PRAGMA journal_mode=WAL;`);
     }
   }
 ];

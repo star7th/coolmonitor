@@ -43,7 +43,7 @@ export async function cleanupOldData(): Promise<number> {
   try {
     // 从设置中获取数据保留天数
     const retentionDaysStr = await getSetting(SETTINGS_KEYS.DATA_RETENTION_DAYS);
-    const retentionDays = parseInt(retentionDaysStr) || 90;
+    const retentionDays = parseInt(retentionDaysStr) || 30;
     
     // 计算截止日期
     const cutoffDate = new Date();

@@ -121,9 +121,9 @@ export async function scheduleMonitor(monitorId: string) {
           try {
             await executeMonitorCheck(monitorId);
           } catch (error) {
-            console.error(`监控检查异常 ${monitorId}:`, error);
-            // 记录监控失败状态
-            await recordMonitorStatus(monitorId, MONITOR_STATUS.DOWN, '监控任务执行异常', null, monitorData.lastStatus || null);
+            // 程序内部异常（如数据库超时）不是目标网站故障：
+            // 只记日志，不写入 DOWN 状态、不触发告警通知
+            console.error(`监控检查内部异常（不计入网站故障） ${monitorId}:`, error);
           }
         });
       });
@@ -138,9 +138,9 @@ export async function scheduleMonitor(monitorId: string) {
           try {
             await executeMonitorCheck(monitorId);
           } catch (error) {
-            console.error(`监控检查异常 ${monitorId}:`, error);
-            // 记录监控失败状态
-            await recordMonitorStatus(monitorId, MONITOR_STATUS.DOWN, '监控任务执行异常', null, monitorData.lastStatus || null);
+            // 程序内部异常（如数据库超时）不是目标网站故障：
+            // 只记日志，不写入 DOWN 状态、不触发告警通知
+            console.error(`监控检查内部异常（不计入网站故障） ${monitorId}:`, error);
           }
         });
       });
@@ -161,9 +161,9 @@ export async function scheduleMonitor(monitorId: string) {
           try {
             await executeMonitorCheck(monitorId);
           } catch (error) {
-            console.error(`监控检查异常 ${monitorId}:`, error);
-            // 记录监控失败状态
-            await recordMonitorStatus(monitorId, MONITOR_STATUS.DOWN, '监控任务执行异常', null, monitorData.lastStatus || null);
+            // 程序内部异常（如数据库超时）不是目标网站故障：
+            // 只记日志，不写入 DOWN 状态、不触发告警通知
+            console.error(`监控检查内部异常（不计入网站故障） ${monitorId}:`, error);
           }
         });
       });
